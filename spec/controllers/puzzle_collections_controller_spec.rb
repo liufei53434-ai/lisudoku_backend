@@ -7,11 +7,11 @@ describe 'PuzzleCollections', type: :request do
   let(:puzzle_collection) { create(:puzzle_collection) }
 
   describe 'show' do
-    it 'sorts puzzles by difficulty, then by variant and id' do
+    it 'sorts puzzles by variant, then by difficulty and id' do
       hard = create(:puzzle, difficulty: :hard9x9, public_id: nil)
       medium = create(:puzzle, difficulty: :medium9x9, public_id: nil)
       easy = create(:puzzle, difficulty: :easy9x9, public_id: nil)
-      arrow = create(:puzzle, difficulty: :easy9x9, variant: :arrow, public_id: nil)
+      arrow = create(:puzzle, difficulty: :hard9x9, variant: :arrow, public_id: nil)
       another_easy = create(:puzzle, difficulty: :easy9x9, public_id: nil)
       puzzle_collection.puzzles << [hard, medium, another_easy, easy, arrow]
 
